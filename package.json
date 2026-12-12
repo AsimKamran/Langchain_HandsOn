@@ -1,0 +1,28 @@
+{
+  "name": "langchain-handson",
+  "version": "1.0.0",
+  "description": "For getting hands on on langchain",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/groq": "^1.3.3",
+    "@langchain/langgraph": "^1.7.8",
+    "@langchain/openai": "^1.8.8",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
