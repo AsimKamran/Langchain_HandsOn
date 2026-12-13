@@ -1,8 +1,10 @@
+import "dotenv/config";
 import { run as runChaining } from "../workflows/prompt-chaining/compile.js";
+import { run as runParallel } from "../workflows/parallelization/compile.js";
 
 const workflows: Record<string, () => Promise<void>> = {
   chaining: runChaining,
-  // parallel: runParallel,
+  parallel: runParallel,
   // routing: runRouting,
   // orchestrator: runOrchestrator,
   // evaluator: runEvaluator,
