@@ -1,30 +1,23 @@
 import { StateGraph, START, END } from "@langchain/langgraph";
 import { WorkflowState } from "./state.js";
 import {
-  call_LLM1,
-  call_LLM2,
-  call_LLM3,
-  llmCallRouter,
-  routeDecision
+  llm_callGenerator,
+  llm_callEvaluator,
+  routeJoke,
 } from "./nodes.js";
 
 const workflow = new StateGraph(WorkflowState)
-    .addNode("call_llm_1", call_LLM1)
-    .addNode("call_llm_2", call_LLM2)
-    .addNode("call_llm_3", call_LLM3)
-    .addNode("llm_call_router", llmCallRouter)
+    .addNode("llm_call_generator", llm_callGenerator)
+    .addNode("llm_call_evaluator", llm_callEvaluator)
 
-    .addEdge(START, "llm_call_router")
-    .addConditionalEdges("llm_call_router",
-    routeDecision,
+    .addEdge(START, "llm_call_generator")
+    .addEdge("llm_call_generator", "llm_call_evaluator")
+    .addConditionalEdges("llm_call_evaluator",
+    routeJoke,
     {  //# Name returned by route_decision : Name of next node to visit
-        call_llm_1: "call_llm_1",
-        call_llm_2: "call_llm_2",
-        call_llm_3: "call_llm_3",
-    })
+        Accepted: END,
+        "Rejected + Feedback": "llm_call_generator",
+    });
 
-    .addEdge("call_llm_1", END)
-    .addEdge("call_llm_2", END)
-    .addEdge("call_llm_3", END)
-
+    
  export const LLMworkflow = workflow.compile();
