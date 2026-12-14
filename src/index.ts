@@ -8,7 +8,7 @@ const workflows: Record<string, () => Promise<void>> = {
   parallel: runParallel,
   routing: runRouting,
   // orchestrator: runOrchestrator,
-  // evaluator: runEvaluator,
+  evaluator: runEvaluator,
   // agent: runAgent,
 };
 
